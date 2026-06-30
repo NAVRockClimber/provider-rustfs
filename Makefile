@@ -14,6 +14,7 @@ export TERRAFORM_PROVIDER_REPO := https://github.com/weinmann-emt/terraform-prov
 export TERRAFORM_PROVIDER_VERSION := 0.0.7
 export TERRAFORM_PROVIDER_DOWNLOAD_NAME := terraform-provider-rustfs
 export TERRAFORM_NATIVE_PROVIDER_BINARY := terraform-provider-rustfs_v$(TERRAFORM_PROVIDER_VERSION)
+export TERRAFORM_PROVIDER_DOWNLOAD_URL_PREFIX := $(TERRAFORM_PROVIDER_REPO)/releases/download/v$(TERRAFORM_PROVIDER_VERSION)
 export TERRAFORM_PROVIDER_SOURCE := weinmann-emt/rustfs
 export TERRAFORM_DOCS_PATH := docs/resources
 
