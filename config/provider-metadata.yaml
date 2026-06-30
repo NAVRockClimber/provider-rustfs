@@ -1,40 +1,55 @@
-name: hashicorp/null
+name: weinmann-emt/rustfs
 resources:
-    null_resource:
+    rustfs_bucket Resource - rustfs:
         subCategory: ""
-        description: The null_resource resource implements the standard resource lifecycle but takes no further action. On Terraform 1.4 and later, use the terraform_data resource type https://developer.hashicorp.com/terraform/language/resources/terraform-data instead. Terraform 1.9 and later support the moved configuration block from null_resource to terraform_data. The triggers argument allows specifying an arbitrary set of values that, when changed, will cause the resource to be replaced.
-        name: null_resource
-        title: null_resource Resource - terraform-provider-null
-        examples:
-            - name: cluster
-              manifest: |-
-                {
-                  "connection": [
-                    {
-                      "host": "${element(aws_instance.cluster[*].public_ip, 0)}"
-                    }
-                  ],
-                  "provisioner": {
-                    "remote-exec": [
-                      {
-                        "inline": [
-                          "bootstrap-cluster.sh ${join(\" \",\n      aws_instance.cluster[*].private_ip)}"
-                        ]
-                      }
-                    ]
-                  },
-                  "triggers": {
-                    "cluster_instance_ids": "${join(\",\", aws_instance.cluster[*].id)}"
-                  }
-                }
-              dependencies:
-                aws_instance.cluster: |-
-                    {
-                      "ami": "ami-0dcc1e21636832c5d",
-                      "count": 3,
-                      "instance_type": "m5.large"
-                    }
+        description: Manage S3 buckets in rustfs
+        name: rustfs_bucket Resource - rustfs
+        title: rustfs_bucket Resource - rustfs
         argumentDocs:
-            id: (String) This is set to a random value at create time.
-            triggers: (Map of String) A map of arbitrary strings that, when changed, will force the null resource to be replaced, re-running any associated provisioners.
+            name: (String) Name of the bucket
+        importStatements: []
+    rustfs_policy Resource - rustfs:
+        subCategory: ""
+        description: Manage S3 policies
+        name: rustfs_policy Resource - rustfs
+        title: rustfs_policy Resource - rustfs
+        argumentDocs:
+            action: (List of String)
+            effect: (String)
+            name: (String) Name of the policy
+            ressource: (List of String)
+            statement: (Attributes List) (see below for nested schema)
+            version: (String)
+        importStatements: []
+    rustfs_quota Resource - rustfs:
+        subCategory: ""
+        description: Manage S3 bucket quotas in rustfs
+        name: rustfs_quota Resource - rustfs
+        title: rustfs_quota Resource - rustfs
+        argumentDocs:
+            bucket: (String) Name of the bucket
+            quota: (Number) Bytes of the quota
+        importStatements: []
+    rustfs_serviceaccount Resource - rustfs:
+        subCategory: ""
+        description: Manage ServiceUser/API Keys
+        name: rustfs_serviceaccount Resource - rustfs
+        title: rustfs_serviceaccount Resource - rustfs
+        argumentDocs:
+            access_key: (String) Access Key
+            description: (String) Short description of the scope we plan to use this token
+            name: (String) Visible name, only for viewing
+            secret_key: (String) Secret Key
+            user: (String) Optional user the token should be scoped to
+        importStatements: []
+    rustfs_user Resource - rustfs:
+        subCategory: ""
+        description: Manage RustFS user
+        name: rustfs_user Resource - rustfs
+        title: rustfs_user Resource - rustfs
+        argumentDocs:
+            access_key: (String) Access Key
+            policy: (String) User policy
+            secret_key: (String) Secret Key
+            status: (String) Status
         importStatements: []

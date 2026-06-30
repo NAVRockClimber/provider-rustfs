@@ -9,6 +9,15 @@ import (
 var ExternalNameConfigs = map[string]config.ExternalName{
 	// Import requires using a randomly generated ID from provider: nl-2e21sda
 	"null_resource": idWithStub(),
+
+	// Bucket identifies using the bucket name as the identifier
+	"rustfs_bucket": config.NameAsIdentifier,
+
+	// Policy identifies using the policy name as the identifier
+	"rustfs_policy": config.NameAsIdentifier,
+
+	// Service Account uses the access_key attribute as its unique identifier
+	"rustfs_serviceaccount": config.TemplatedStringAsIdentifier("access_key", "{{ .external_name }}"),
 }
 
 func idWithStub() config.ExternalName {
