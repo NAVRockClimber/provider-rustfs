@@ -5,6 +5,10 @@ rustfs that is built using [Upjet](https://github.com/crossplane/upjet) code
 generation tools and exposes XRM-conformant managed resources for the Rustfs
 API.
 
+## Warning
+
+A word to everyone stumbling over this repository: This is a work in progress and not yet ready for production use. Please do not use this provider in production environments. This is my first attempt at writing a Crossplane provider and I am still learning. If you want to help me out, please feel free to contribute or provide feedback.
+
 ## Getting Started
 
 This rustfs serves as a starting point for generating a new [Crossplane Provider](https://docs.crossplane.io/latest/packages/providers/) using the [`upjet`](https://github.com/crossplane/upjet) tooling. Please follow the guide linked below to generate a new Provider:
