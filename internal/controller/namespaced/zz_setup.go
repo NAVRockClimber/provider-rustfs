@@ -9,20 +9,20 @@ import (
 
 	"github.com/crossplane/upjet/v2/pkg/controller"
 
-	bucket "github.com/NAVRockClimber/provider-rustfs/internal/controller/namespaced/bucket/bucket"
-	serviceaccount "github.com/NAVRockClimber/provider-rustfs/internal/controller/namespaced/iam/serviceaccount"
-	policy "github.com/NAVRockClimber/provider-rustfs/internal/controller/namespaced/policy/policy"
 	providerconfig "github.com/NAVRockClimber/provider-rustfs/internal/controller/namespaced/providerconfig"
+	bucket "github.com/NAVRockClimber/provider-rustfs/internal/controller/namespaced/rustfs/bucket"
+	policy "github.com/NAVRockClimber/provider-rustfs/internal/controller/namespaced/rustfs/policy"
+	serviceaccount "github.com/NAVRockClimber/provider-rustfs/internal/controller/namespaced/rustfs/serviceaccount"
 )
 
 // Setup creates all controllers with the supplied logger and adds them to
 // the supplied manager.
 func Setup(mgr ctrl.Manager, o controller.Options) error {
 	for _, setup := range []func(ctrl.Manager, controller.Options) error{
-		bucket.Setup,
-		serviceaccount.Setup,
-		policy.Setup,
 		providerconfig.Setup,
+		bucket.Setup,
+		policy.Setup,
+		serviceaccount.Setup,
 	} {
 		if err := setup(mgr, o); err != nil {
 			return err
@@ -35,10 +35,10 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 // the supplied manager gated.
 func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 	for _, setup := range []func(ctrl.Manager, controller.Options) error{
-		bucket.SetupGated,
-		serviceaccount.SetupGated,
-		policy.SetupGated,
 		providerconfig.SetupGated,
+		bucket.SetupGated,
+		policy.SetupGated,
+		serviceaccount.SetupGated,
 	} {
 		if err := setup(mgr, o); err != nil {
 			return err

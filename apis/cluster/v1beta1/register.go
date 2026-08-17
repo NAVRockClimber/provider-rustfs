@@ -9,7 +9,7 @@ import (
 
 // Package type metadata.
 const (
-	Group   = "rustfs.rustfs.crossplane.io"
+	Group   = "rustfs.crossplane.io"
 	Version = "v1beta1"
 )
 

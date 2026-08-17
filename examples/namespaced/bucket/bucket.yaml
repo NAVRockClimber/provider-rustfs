@@ -1,0 +1,11 @@
+apiVersion: rustfs.m.crossplane.io/v1alpha1
+kind: Bucket
+metadata:
+  name: example-bucket
+  labels:
+    testing.upbound.io/example-name: bucket
+spec:
+  forProvider: {}
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default

@@ -1,0 +1,18 @@
+apiVersion: rustfs.m.crossplane.io/v1alpha1
+kind: Policy
+metadata:
+  name: example-policy
+  labels:
+    testing.upbound.io/example-name: policy
+spec:
+  forProvider:
+    statement:
+      - effect: Allow
+        action:
+          - s3:GetObject
+          - s3:ListBucket
+        ressource:
+          - arn:aws:s3:::example-bucket/*
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default

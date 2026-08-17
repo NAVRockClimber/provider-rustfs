@@ -39,6 +39,7 @@ func TerraformSetupBuilder(version, providerSource, providerVersion string) terr
 				Source:  providerSource,
 				Version: providerVersion,
 			},
+			Configuration: map[string]any{},
 		}
 
 		pcSpec, err := resolveProviderConfig(ctx, client, mg)
