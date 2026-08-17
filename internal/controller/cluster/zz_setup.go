@@ -50,8 +50,10 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 // SetupWebhookWithManager registers conversion webhooks for all resource kinds in the group.
 func SetupWebhookWithManager(mgr ctrl.Manager) error {
 	for _, setup := range []func(ctrl.Manager) error{
-		resource.SetupWebhookWithManager,
 		providerconfig.SetupWebhookWithManager,
+		bucket.SetupWebhookWithManager,
+		policy.SetupWebhookWithManager,
+		serviceaccount.SetupWebhookWithManager,
 	} {
 		if err := setup(mgr); err != nil {
 			return err
